@@ -1,6 +1,32 @@
 import Footer from '@/components/footer';
 import Navbar from '@/components/navbar';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 
+const items = [
+  {
+    value: "Work Experience",
+    trigger: "Work Experience",
+    content:
+      "Manage how you receive notifications. You can enable email alerts for updates or push notifications for mobile devices.",
+  },
+  {
+    value: "Skills",
+    trigger: "Skills",
+    content:
+      "Control your privacy settings and security preferences. Enable two-factor authentication, manage connected devices, review active sessions, and configure data sharing preferences. You can also download your data or delete your account.",
+  },
+  {
+    value: "Education",
+    trigger: "Education",
+    content:
+      "View your current plan, payment history, and upcoming invoices. Update your payment method, change your subscription tier, or cancel your subscription.",
+  },
+]
 
 export default function Resume() {
 
@@ -11,84 +37,22 @@ export default function Resume() {
 
         <Navbar />
 
-        <p className="font-mono text-sm pb-9">
-          While I’m fully locked into my current projects and not looking for a move,
-          I’m always down to talk shop or look at a truly unique engineering challenge.
-          If you're building something wild in spatial AI or hardware-software integration,
-          consider this my digital handshake.
-        </p>
+          <p className="font-mono text-sm pb-9">
+            While I’m fully occupied with my current projects and not looking for a move,
+            I’m always interested in talking shop or looking at a truly unique engineering challenge.
+            If you're building something with spatial AI or hardware-software integration,
+            consider this my digital handshake.
+          </p>
 
-        <div className="border-b border-gray-500">
-          <button onclick="toggleAccordion(1)" className="w-full flex justify-between items-center py-5">
-            <span className='font-bold'>Work Experience</span>
-            <span id="icon-1" className="text-slate-800 transition-transform duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4">
-                <path d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
-              </svg>
-            </span>
-          </button>
-        <div id="content-1" className="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-          <div className="pb-5 text-sm text-slate-500">
-            really need to work on this to include resume points
-          </div>
-        </div>
-      </div>
-      
-        
-      <div className="border-b border-gray-500">
-          <button onclick="toggleAccordion(1)" className="w-full flex justify-between items-center py-5">
-            <span className='font-bold'>Skills</span>
-            <span id="icon-1" className="text-slate-800 transition-transform duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4">
-                <path d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
-              </svg>
-            </span>
-          </button>
-        <div id="content-1" className="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-          <div className="pb-5 text-sm text-slate-500">
-            Material Tailwind is a framework that enhances Tailwind CSS with additional styles and components.
-          </div>
-        </div>
-      </div>
-      
-      <div className="border-b border-gray-500">
-          <button onclick="{toggleAccordion(1)" className="w-full flex justify-between items-center py-5">
-            <span className='font-bold'>Education</span>
-            <span id="icon-1" className="text-slate-800 transition-transform duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4">
-                <path d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
-              </svg>
-            </span>
-          </button>
-        <div id="content-1" className="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-          <div className="pb-5 text-sm text-slate-500">
-            Material Tailwind is a framework that enhances Tailwind CSS with additional styles and components.
-          </div>
-        </div>
-      </div>
-      
-        
-        
-      <div className="border-b border-gray-500">
-          <button onclick="toggleAccordion(1)" className="w-full flex justify-between items-center py-5">
-            <span className='font-bold'>Contact Information</span>
-            <span id="icon-1" className="text-slate-800 transition-transform duration-300">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" className="w-4 h-4">
-                <path d="M8.75 3.75a.75.75 0 0 0-1.5 0v3.5h-3.5a.75.75 0 0 0 0 1.5h3.5v3.5a.75.75 0 0 0 1.5 0v-3.5h3.5a.75.75 0 0 0 0-1.5h-3.5v-3.5Z" />
-              </svg>
-            </span>
-          </button>
-        <div id="content-1" className="max-h-0 overflow-hidden transition-all duration-300 ease-in-out">
-          <div className="pb-5 text-sm text-slate-500">
-            Material Tailwind is a framework that enhances Tailwind CSS with additional styles and components.
-          </div>
-        </div>
-      </div>  
-      
-        
-        
-        
-
+          <Accordion multiple className="max-w-lg" defaultValue={["notifications"]}>
+            {items.map((item) => (
+              <AccordionItem key={item.value} value={item.value}>
+                <AccordionTrigger>{item.trigger}</AccordionTrigger>
+                <AccordionContent>{item.content}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          
         <Footer/>
 
       </div>
